@@ -25,7 +25,42 @@ jobs:
           default-days: '30'
           ranges: '30,90,365'
           layout: spacious
+          hide-border: 'false'
           output-dir: activity-dist
+
+      - name: cus
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          files = list(Path("activity-dist").glob("*.svg"))
+
+          if not files:
+              raise SystemExit("No SVG files found")
+
+          replacements = {
+              "#39d353": "#8b949e",
+              "#56d364": "#8b949e",
+              "#58a6ff": "#f0f6fc",
+              "#30363d": "#f0f6fc",
+              "#21262d": "#30363d",
+          }
+
+          for svg in files:
+              content = svg.read_text()
+
+              content = content.replace(
+                  'fill="url(#chart-bg)"',
+                  'fill="none"'
+              )
+
+              for old, new in replacements.items():
+                  content = content.replace(old, new)
+
+              svg.write_text(content)
+              print(f"Customized {svg.name}")
+
+          PY
 
       - name: pub
         run: |
