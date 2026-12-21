@@ -19,9 +19,5 @@
 </p>
 
 <p align="center">
-  <img
-    src="https://raw.githubusercontent.com/DustyDevz/DustyDevz/activity-assets/activity-30d.svg"
-    alt="GitHub Activity"
-    width="700"
-  />
+  <img src="https://raw.githubusercontent.com/DustyDevz/DustyDevz/activity-assets/activity-30d.svg?v=1" alt="GitHub Activity" width="700" />
 </p>
