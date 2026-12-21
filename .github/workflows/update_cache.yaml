@@ -1,8 +1,8 @@
+
 name: cat
 
 on:
   schedule:
-    # 00:00 UTC, D:
     - cron: "0 0 * * *"
   workflow_dispatch:
 
@@ -32,3 +32,61 @@ jobs:
           git add README.md
           git commit -m "cache $DATE" || exit 0
           git push
+
+  chart:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: gen
+        uses: dturovskiy/deus-commit-chart@v1
+        with:
+          username: DustyDevz
+          token: ${{ github.token }}
+          default-days: '30'
+          ranges: '30,90,365'
+          layout: spacious
+          output-dir: activity-dist
+
+      - name: cus
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          for svg in Path("activity-dist").glob("*.svg"):
+              content = svg.read_text()
+
+              content = content.replace(
+                  'fill="url(#chart-bg)"',
+                  'fill="none"'
+              )
+
+              content = content.replace("#30363d", "#f0f6fc")
+              content = content.replace("#39d353", "#8b949e")
+              content = content.replace("#56d364", "#8b949e")
+              content = content.replace("#58a6ff", "#f0f6fc")
+              content = content.replace("#21262d", "#30363d")
+
+              svg.write_text(content)
+          PY
+
+      - name: pub
+        run: |
+          set -euo pipefail
+
+          temp_dir="$(mktemp -d)"
+          cp -a activity-dist/. "$temp_dir/"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git switch --orphan activity-assets
+
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+
+          cp -a "$temp_dir"/. .
+          git add -A
+          git commit -m "hi"
+          git push --force origin activity-assets
