@@ -1,3 +1,4 @@
+
 <p align="center">
   <a href="https://github.com/stats-organization/github-stats-extended">
     <img src="https://github-stats-extended.vercel.app/api/wakatime?username=5103ce6c-5df0-4d24-93b7-e7badf1b8af4&theme=dark&bg_color=0d1117&title_color=f0f6fc&text_color=8b949e&icon_color=f0f6fc&border_color=30363d&langs_count=5&hide_progress=true&layout=compact&v=20261221" alt="WakaTime Stats" width="450" />
@@ -5,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/readme-SVG/animated-line/main/STORAGE/line-svg-FFFFFF.svg" alt="divider" width="450" />
+  <img src="https://raw.githubusercontent.com/DustyDevz/DustyDevz/main/divider-450.svg" width="450" alt="" />
 </p>
 
 <p align="center">
@@ -15,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/readme-SVG/animated-line/main/STORAGE/line-svg-FFFFFF.svg" alt="divider" width="600" />
+  <img src="https://raw.githubusercontent.com/DustyDevz/DustyDevz/main/divider-600.svg" width="600" alt="" />
 </p>
 
 <p align="center">
